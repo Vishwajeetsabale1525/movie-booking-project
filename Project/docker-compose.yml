@@ -1,0 +1,85 @@
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    container_name: movie_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1111
+      POSTGRES_DB: movietime
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - movie-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # pgAdmin
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: movie_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - movie-network
+    restart: unless-stopped
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: movie_backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:1111@db:5432/movietime
+      EMAIL_ADDRESS: vishwajeetsabale152515@gmail.com
+      EMAIL_PASSWORD: trrcvycilyobwdjh
+      EMAIL_HOST: smtp.gmail.com
+      EMAIL_PORT: 587
+      GEMINI_API_KEY1: "AIzaSyC_5r7s3g7-a6G4-aAKQYboEg0djzpRJU4"
+      GEMINI_API_KEY: "AIzaSyAccUMHVPHvGQc5Ufw9P20b_xXTGlCBqww"
+      RAZORPAY_KEY_ID: rzp_test_RZTeqW6BHpvez0
+      RAZORPAY_KEY_SECRET: kalkSMXoHABJ6Fjsfu082hs5
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - movie-network
+    restart: unless-stopped
+
+  # Frontend (React)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE: http://localhost:8000
+    container_name: movie_frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    networks:
+      - movie-network
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+
+networks:
+  movie-network:
+    driver: bridge

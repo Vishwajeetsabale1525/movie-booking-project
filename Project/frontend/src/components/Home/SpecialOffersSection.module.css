@@ -1,0 +1,670 @@
+.offersSection {
+  padding: clamp(3rem, 5vw, 5rem) 0;
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.offersSection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-medium), transparent);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem);
+}
+
+.sectionHeader {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 4rem);
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  background: var(--gradient-premium);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.sectionSubtitle {
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: min(600px, 90%);
+  margin: 0 auto;
+}
+
+/* Mobile first: 2 columns */
+.offersGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.offerCard {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-light);
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+  padding: clamp(1.25rem, 2vw, 2rem);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.offerCard:hover {
+  border-color: var(--border-medium);
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.offerGradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  opacity: 0.8;
+  transition: all 0.3s ease;
+}
+
+.offerCard:hover .offerGradient {
+  height: 100%;
+  opacity: 0.05;
+}
+
+.offerBadge {
+  position: absolute;
+  top: clamp(0.75rem, 1.5vw, 1rem);
+  right: clamp(0.75rem, 1.5vw, 1rem);
+  background: var(--bg-glass-heavy);
+  border: 1px solid var(--border-light);
+  padding: clamp(0.4rem, 1vw, 0.5rem) clamp(0.8rem, 1.5vw, 1rem);
+  border-radius: 9999px;
+  font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  z-index: 2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80px;
+}
+
+.offerContent {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.offerIcon {
+  width: clamp(50px, 6vw, 60px);
+  height: clamp(50px, 6vw, 60px);
+  background: var(--bg-glass-heavy);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: clamp(1rem, 1.5vw, 1.5rem);
+  border: 1px solid var(--border-light);
+  flex-shrink: 0;
+}
+
+.offerIcon .icon {
+  width: clamp(1.5rem, 2.5vw, 2rem);
+  height: clamp(1.5rem, 2.5vw, 2rem);
+  color: var(--text-primary);
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.offerHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.offerHeader h3 {
+  font-size: clamp(1.2rem, 2vw, 1.4rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.3;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+}
+
+.discount {
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+  font-weight: 800;
+  background: var(--gradient-premium);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.offerDescription {
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: clamp(1rem, 1.5vw, 1.5rem);
+  font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+  flex: 1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+}
+
+.offerFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+
+.terms {
+  font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+  color: var(--text-tertiary);
+  font-style: italic;
+  line-height: 1.4;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+}
+
+.claimBtn {
+  background: var(--gradient-premium);
+  border: none;
+  padding: clamp(0.6rem, 1.5vw, 0.75rem) clamp(1rem, 2vw, 1.5rem);
+  border-radius: 9999px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.claimBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* View More Button */
+.viewMoreContainer {
+  text-align: center;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.viewMoreBtn {
+  background: var(--gradient-premium);
+  border: none;
+  padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 3vw, 2rem);
+  border-radius: 9999px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.viewMoreBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.chevronIcon {
+  width: clamp(1rem, 2vw, 1.25rem);
+  height: clamp(1rem, 2vw, 1.25rem);
+  transition: transform 0.3s ease;
+}
+
+.countdownSection {
+  background: var(--gradient-premium);
+  border-radius: clamp(1rem, 2vw, 1.5rem);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  text-align: center;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.countdownSection::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(transparent, rgba(255,255,255,0.1), transparent);
+  animation: rotate 4s linear infinite;
+}
+
+.countdownHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.25rem, 1vw, 0.5rem);
+  margin-bottom: clamp(1rem, 2vw, 1.5rem);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  font-weight: 600;
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+.sparkleIcon {
+  width: clamp(1.25rem, 2vw, 1.5rem);
+  height: clamp(1.25rem, 2vw, 1.5rem);
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+.countdownTimer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  position: relative;
+  z-index: 2;
+  flex-wrap: wrap;
+}
+
+.timeUnit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 60px;
+}
+
+.timeNumber {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.9);
+  padding: clamp(0.25rem, 0.5vw, 0.5rem) clamp(0.5rem, 1vw, 1rem);
+  border-radius: clamp(0.5rem, 1vw, 0.75rem);
+  color: var(--primary);
+  min-width: clamp(2.5rem, 6vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.timeLabel {
+  font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+  opacity: 0.9;
+  margin-top: clamp(0.125rem, 0.5vw, 0.25rem);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.timeSeparator {
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  font-weight: 700;
+  margin-bottom: clamp(0.5rem, 1vw, 1rem);
+  opacity: 0.7;
+  align-self: flex-end;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sparkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+/* Loading and Error States */
+.loadingContainer,
+.errorContainer,
+.noOffers {
+  text-align: center;
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-light);
+  border-left: 4px solid var(--primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.retryBtn {
+  background: var(--gradient-premium);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.retryBtn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Tablet: 3 columns */
+@media (min-width: 768px) {
+  .offersGrid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto
+  }
+}
+
+/* Desktop: 4 columns with larger cards - FIXED */
+@media (min-width: 1024px) {
+  .offersGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+  
+  .offerCard {
+    padding: 1.5rem;
+    min-height: 300px;
+  }
+  
+  .offerIcon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 1.25rem;
+  }
+  
+  .offerIcon .icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+  
+  .offerHeader h3 {
+    font-size: 1.2rem;
+    -webkit-line-clamp: 2;
+  }
+  
+  .discount {
+    font-size: 1.6rem;
+  }
+  
+  .offerDescription {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+    -webkit-line-clamp: 3;
+  }
+  
+   .offerFooter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  
+  .terms {
+    font-size: 0.75rem;
+    -webkit-line-clamp: 2;
+  }
+  
+  .claimBtn {
+    padding: 0.6rem 1.25rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile optimizations */
+@media (max-width: 767px) {
+  .offersGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  
+  .offerCard {
+    padding: 1.25rem;
+    min-height: 240px;
+  }
+  
+  .offerHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+  
+  .discount {
+    margin-left: 0;
+  }
+  
+  .offerFooter {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+  
+  .terms {
+    text-align: center;
+    order: 2;
+    -webkit-line-clamp: 1;
+  }
+  
+  .claimBtn {
+    order: 1;
+  }
+}
+
+/* Small mobile devices */
+@media (max-width: 480px) {
+  .offerCard {
+    padding: 1rem;
+    min-height: 220px;
+  }
+  
+  .offerIcon {
+    width: 45px;
+    height: 45px;
+    margin-bottom: 1rem;
+  }
+  
+  .offerIcon .icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  
+  .offerHeader h3 {
+    font-size: 1.1rem;
+  }
+  
+  .discount {
+    font-size: 1.3rem;
+  }
+  
+  .offerDescription {
+    font-size: 0.85rem;
+    margin-bottom: 1.25rem;
+  }
+  
+  .viewMoreBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) {
+  .offerCard:hover {
+    transform: none;
+    border-color: var(--border-light);
+  }
+  
+  .offerCard:active {
+    transform: scale(0.98);
+  }
+  
+  .claimBtn:hover,
+  .viewMoreBtn:hover {
+    transform: none;
+  }
+  
+  .claimBtn:active,
+  .viewMoreBtn:active {
+    transform: scale(0.95);
+  }
+}
+
+/* Add to your existing SpecialOffersSection.module.css */
+
+/* Offer Code Styles */
+.offerCode {
+  background: var(--bg-glass-heavy);
+  border: 1px solid var(--border-light);
+  padding: clamp(0.5rem, 1vw, 0.75rem);
+  border-radius: 0.5rem;
+  margin-bottom: clamp(0.75rem, 1.5vw, 1rem);
+  text-align: center;
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.codeLabel {
+  font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+  color: var(--text-secondary);
+  font-weight: 500;
+  flex: 1;
+  text-align: left;
+}
+
+.codeValue {
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: var(--gradient-premium);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  flex: 1;
+  text-align: center;
+}
+
+.copyBtn {
+  background: transparent;
+  border: 1px solid var(--border-light);
+  padding: 0.375rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.copyBtn:hover {
+  background: var(--border-light);
+  color: var(--text-primary);
+  transform: scale(1.05);
+}
+
+.copyBtn:active {
+  transform: scale(0.95);
+}
+
+/* Emoji icon for OffersPage */
+.emojiIcon {
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile optimizations for offer code */
+@media (max-width: 480px) {
+  .offerCode {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  
+  .codeLabel,
+  .codeValue {
+    text-align: center;
+    flex: none;
+  }
+}
+
+/* Enhanced responsive grid for offers page */
+@media (min-width: 1024px) {
+  .offersGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1280px) {
+  .offersGrid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

@@ -1,0 +1,731 @@
+.container {
+  min-height: 100vh;
+  padding-top: 80px; /* Adjust this value */
+  background: var(--background);
+  padding-bottom: 2rem;
+}
+
+.header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 20px; /* Same as padding-top */
+  z-index: 50;
+  backdrop-filter: blur(10px);
+}
+
+/* Ensure content starts below header */
+.mainLayout {
+  margin-top: 0;
+  padding: 0 1rem;
+}
+
+/* If you have a loading container, fix its positioning too */
+.loadingContainer {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 80px;
+}
+
+.headerContent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.movieInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.moviePoster {
+  width: 60px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.movieDetails {
+  flex: 1;
+}
+
+.movieTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem 0;
+  background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.movieMeta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: #b3b3b3;
+}
+
+.rating {
+  background: #7c4dff;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Date Selector */
+.dateSelector {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dateNavButton {
+  padding: 0.5rem;
+  background: #333;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dateNavButton:hover {
+  background: #444;
+}
+
+.datesScroll {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.5rem 0;
+}
+
+.dateButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #b3b3b3;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 70px;
+}
+
+.dateButton:hover {
+  background: #2a2a2a;
+  border-color: #7c4dff;
+}
+
+.dateButton.selected {
+  background: #7c4dff;
+  border-color: #7c4dff;
+  color: white;
+}
+
+.dateDay {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.dateNumber {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0.25rem 0;
+}
+
+.dateMonth {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+/* Main Layout */
+.mainLayout {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid #333;
+  height: fit-content;
+  position: sticky;
+  top: 120px;
+}
+
+.filterSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.filterTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.filterGroup h4 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem 0;
+  color: #b3b3b3;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.filterOption {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: #e0e0e0;
+  transition: color 0.2s;
+}
+
+.filterOption:hover {
+  color: white;
+}
+
+.filterOption input {
+  display: none;
+}
+
+.checkmark {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #444;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.filterOption input:checked + .checkmark {
+  background: #7c4dff;
+  border-color: #7c4dff;
+}
+
+.filterOption input:checked + .checkmark::after {
+  content: '✓';
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Content */
+.content {
+  flex: 1;
+}
+
+.contentHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.resultsInfo h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.movieTitleInline {
+  color: #7c4dff;
+  margin-left: 0.5rem;
+}
+
+.selectedDate {
+  color: #b3b3b3;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.filterToggle {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #7c4dff;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* Theater Card */
+.theatersList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.theaterCard {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.theaterCard.expanded {
+  border-color: #7c4dff;
+  box-shadow: 0 4px 20px rgba(124, 77, 255, 0.2);
+}
+
+.theaterHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.theaterHeader:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.theaterInfo {
+  flex: 1;
+}
+
+.theaterName {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem 0;
+  color: white;
+}
+
+.theaterMeta {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+  color: #b3b3b3;
+}
+
+.theaterLocation,
+.theaterRating {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.distance {
+  color: #7c4dff;
+  font-weight: 500;
+}
+
+.ratingCount {
+  color: #666;
+}
+
+.theaterActions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.directionsButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: rgba(124, 77, 255, 0.1);
+  border: 1px solid rgba(124, 77, 255, 0.3);
+  border-radius: 6px;
+  color: #7c4dff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.directionsButton:hover {
+  background: rgba(124, 77, 255, 0.2);
+  border-color: rgba(124, 77, 255, 0.5);
+}
+
+.expandIcon {
+  color: #666;
+  transition: color 0.2s;
+}
+
+.theaterHeader:hover .expandIcon {
+  color: white;
+}
+
+/* Amenities */
+.amenities {
+  display: flex;
+  gap: 1rem;
+  padding: 0 1.5rem 1.5rem;
+  flex-wrap: wrap;
+}
+
+.amenity {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: #b3b3b3;
+}
+
+/* Showtimes Section */
+.showtimesSection {
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid #333;
+}
+
+.formatGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formatGroup:last-child {
+  margin-bottom: 0;
+}
+
+.formatTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 1rem 0;
+  color: #7c4dff;
+}
+
+.showtimesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+/* Showtime Button */
+.showtimeButton {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem;
+  border: 2px solid;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: transparent;
+  color: inherit;
+}
+
+.showtimeButton.available {
+  border-color: #7c4dff;
+  color: #7c4dff;
+}
+
+.showtimeButton.available:hover {
+  background: #7c4dff;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.showtimeButton.fewSeats {
+  border-color: #f59e0b;
+  color: #f59e0b;
+}
+
+.showtimeButton.fewSeats:hover {
+  background: #f59e0b;
+  color: white;
+}
+
+.showtimeButton.soldout {
+  border-color: #666;
+  color: #666;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.showtimeMain {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.showtimeMeta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.price {
+  font-weight: 600;
+}
+
+.seatWarning {
+  color: #f59e0b;
+  font-weight: 500;
+}
+
+.soldoutText {
+  color: #666;
+}
+
+/* Show More Button */
+.showMoreButton {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid #333;
+  border-radius: 8px;
+  color: #b3b3b3;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 1rem;
+}
+
+.showMoreButton:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: #444;
+  color: white;
+}
+
+/* Loading and Error States */
+.loadingContainer,
+.errorContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50vh;
+  font-size: 1.1rem;
+  color: #b3b3b3;
+}
+
+.errorContainer {
+  color: #ef4444;
+}
+
+.formatHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.screenName {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(124, 77, 255, 0.1);
+    border: 1px solid rgba(124, 77, 255, 0.3);
+    border-radius: 6px;
+    color: #7c4dff;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.clearFiltersButton {
+  background: #ff4757;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 16px;
+  width: 100%;
+}
+
+.activeFilters {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.activeFilterTag {
+  background: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Error States */
+.errorContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 50vh;
+  padding: 2rem;
+}
+
+.errorContent {
+  text-align: center;
+  max-width: 400px;
+}
+
+.errorContent h2 {
+  color: #dc2626;
+  margin-bottom: 1rem;
+}
+
+.errorContent p {
+  color: #6b7280;
+  margin-bottom: 1.5rem;
+}
+
+.retryButton {
+  background: #dc2626;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.retryButton:hover {
+  background: #b91c1c;
+}
+
+/* No Results */
+.noResults {
+  text-align: center;
+  padding: 3rem;
+  color: #6b7280;
+}
+
+.noResults h3 {
+  margin-bottom: 1rem;
+  color: #374151;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .headerContent {
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .dateSelector {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .datesScroll {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .mainLayout {
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 300px;
+    height: 100vh;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    border-radius: 0;
+    border: none;
+    border-right: 1px solid #333;
+  }
+
+  .sidebar.sidebarOpen {
+    left: 0;
+  }
+
+  .filterToggle {
+    display: flex;
+  }
+
+  .contentHeader {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+  }
+
+  .theaterHeader {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .theaterActions {
+    justify-content: space-between;
+  }
+
+  .showtimesGrid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  }
+
+  .amenities {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .movieInfo {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .movieMeta {
+    justify-content: center;
+  }
+
+  .datesScroll {
+    justify-content: flex-start;
+  }
+
+  .dateButton {
+    min-width: 60px;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .showtimesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

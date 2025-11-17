@@ -1,0 +1,540 @@
+/* components/LocationSelection.module.css */
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.modalContainer {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  max-height: 80vh;
+  background: #1e1e1e;
+  border-radius: 12px;
+  border: 1px solid #333;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.modalHeader {
+  padding: 1.5rem;
+  border-bottom: 1px solid #333;
+  background: #1a1a1a;
+}
+
+.headerContent {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.titleSection {
+  flex: 1;
+}
+
+.modalTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  margin: 0 0 0.25rem 0;
+}
+
+.modalSubtitle {
+  color: #b3b3b3;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.closeButton {
+  padding: 0.5rem;
+  color: #b3b3b3;
+  transition: all 0.2s ease;
+  border-radius: 6px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeButton:hover {
+  color: white;
+  background: #333;
+}
+
+.searchContainer {
+  position: relative;
+}
+
+.searchWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #666;
+  z-index: 10;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.875rem 1rem 0.875rem 2.75rem;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: white;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #7c4dff;
+  background: #2d2d2d;
+}
+
+.searchInput::placeholder {
+  color: #666;
+}
+
+.clearButton {
+  position: absolute;
+  right: 1rem;
+  padding: 0.25rem;
+  color: #666;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clearButton:hover {
+  color: white;
+  background: #444;
+}
+
+.modalContent {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.currentLocationButton {
+  width: 100%;
+  padding: 1rem;
+  background: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.currentLocationButton:hover:not(:disabled) {
+  background: #333;
+  border-color: #555;
+}
+
+.currentLocationButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.buttonContent {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.navigationIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #7c4dff;
+}
+
+.buttonText {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+.buttonMainText {
+  font-weight: 500;
+  font-size: 1rem;
+  margin-bottom: 0.125rem;
+  color: white;
+}
+
+.buttonSubText {
+  font-size: 0.85rem;
+  color: #b3b3b3;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  margin: 0;
+}
+
+.sectionIcon {
+  width: 1.125rem;
+  height: 1.125rem;
+  color: #7c4dff;
+}
+
+.resultsCount {
+  background: #7c4dff;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-left: 0.5rem;
+}
+
+.backButton {
+  background: transparent;
+  border: 1px solid #444;
+  color: #b3b3b3;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.backButton:hover {
+  background: #333;
+  color: white;
+}
+
+/* List Styles */
+.locationsList,
+.nearbyList,
+.skeletonList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.locationItem,
+.nearbyItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: #2a2a2a;
+  border: 1px solid #333;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  gap: 1rem;
+}
+
+.locationItem:hover,
+.nearbyItem:hover {
+  background: #333;
+  border-color: #444;
+}
+
+.itemContent {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.mapPinIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #7c4dff;
+  flex-shrink: 0;
+}
+
+.locationInfo {
+  flex: 1;
+}
+
+.cityName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: white;
+  margin: 0 0 0.125rem 0;
+}
+
+.stateName {
+  font-size: 0.875rem;
+  color: #b3b3b3;
+  margin: 0;
+}
+
+.itemDetails {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.distance {
+  background: #7c4dff;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.theaterCount {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: #b3b3b3;
+  font-size: 0.875rem;
+}
+
+.chevronIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: #666;
+  flex-shrink: 0;
+}
+
+/* Error Message */
+.errorMessage {
+  background: #2a1a1a;
+  border: 1px solid #5c2a2a;
+  border-radius: 6px;
+  padding: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.errorContent {
+  flex: 1;
+}
+
+.errorText {
+  color: #ff6b6b;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.errorClose {
+  padding: 0.25rem;
+  color: #ff6b6b;
+  border-radius: 4px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.errorClose:hover {
+  color: white;
+  background: #5c2a2a;
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: 2rem;
+  color: #b3b3b3;
+}
+
+.emptyIcon {
+  width: 3rem;
+  height: 3rem;
+  color: #444;
+  margin: 0 auto 1rem;
+}
+
+.emptyTitle {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.emptyText {
+  color: #b3b3b3;
+  font-size: 0.9rem;
+}
+
+/* Skeleton Styles */
+.skeletonItem {
+  padding: 1rem;
+  background: #2a2a2a;
+  border: 1px solid #333;
+  border-radius: 8px;
+}
+
+.skeletonContent {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.skeletonIcon {
+  width: 1.25rem;
+  height: 1.25rem;
+  background: #333;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.skeletonText {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.skeletonTextLarge {
+  height: 1rem;
+  background: #333;
+  border-radius: 4px;
+  width: 60%;
+}
+
+.skeletonTextSmall {
+  height: 0.75rem;
+  background: #333;
+  border-radius: 4px;
+  width: 40%;
+}
+
+.skeletonCount {
+  width: 3rem;
+  height: 1rem;
+  background: #333;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Scrollbar */
+.modalContent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modalContent::-webkit-scrollbar-track {
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+
+.modalContent::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 3px;
+}
+
+.modalContent::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .modalOverlay {
+    padding: 0;
+  }
+  
+  .modalContainer {
+    margin: 0;
+    border-radius: 0;
+    max-height: 100vh;
+    max-width: 100%;
+  }
+  
+  .modalHeader {
+    padding: 1.25rem;
+  }
+  
+  .modalContent {
+    padding: 1.25rem;
+  }
+  
+  .modalTitle {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .modalHeader,
+  .modalContent {
+    padding: 1rem;
+  }
+  
+  .headerContent {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+  
+  .closeButton {
+    align-self: flex-end;
+    margin-top: -3rem;
+  }
+  
+  .itemContent {
+    gap: 0.75rem;
+  }
+  
+  .itemDetails {
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: flex-end;
+  }
+}

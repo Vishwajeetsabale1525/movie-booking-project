@@ -1,0 +1,596 @@
+/* Movies Grid Container */
+.moviesGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Main Card Container */
+.movieCard {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  height: 100%;
+  min-height: 240;
+  max-width: 240;
+  min-height: 280;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #1a1a1a 0%, #2d2d2d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  min-height: 320px;
+  width: 100%;
+}
+
+.movieCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 20px 40px rgba(124, 77, 255, 0.3),
+    0 0 0 1px rgba(124, 77, 255, 0.1);
+  border-color: rgba(124, 77, 255, 0.3);
+}
+
+.movieCard:hover .movieActions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.movieCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #7c4dff, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.movieCard:hover::before {
+  opacity: 1;
+}
+
+/* Poster Container */
+.posterContainer {
+  position: relative;
+  height: 65%;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.posterImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.movieCard:hover .posterImage {
+  transform: scale(1.08);
+}
+
+/* Overlay Effects */
+.gradientOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, 0.9) 100%);
+  opacity: 0.6;
+  transition: opacity 0.3s ease;
+}
+
+.movieCard:hover .gradientOverlay {
+  opacity: 0.8;
+}
+
+.hoverOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(124, 77, 255, 0.2) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.movieCard:hover .hoverOverlay {
+  opacity: 1;
+}
+
+.glowEffect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: radial-gradient(circle at 50% 0%, rgba(124, 77, 255, 0.1) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.movieCard:hover .glowEffect {
+  opacity: 1;
+}
+
+/* Top Badges */
+.topBadges {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  z-index: 3;
+}
+
+.ratingBadge {
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: gold;
+}
+
+.starIcon {
+  width: 12px;
+  height: 12px;
+  color: gold;
+}
+
+.favoriteButton {
+  background: rgba(0, 0, 0, 0.85) !important;
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  transition: all 0.2s ease !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.favoriteButton:hover {
+  background: rgba(0, 0, 0, 0.95) !important;
+  color: #ff4081 !important;
+  transform: scale(1.1);
+}
+
+.favoriteButtonActive {
+  color: #ff4081 !important;
+}
+
+.favoriteIcon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Coming Soon Badge */
+.comingSoonBadge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  background: linear-gradient(45deg, #00bcd4, #00e676);
+  border-radius: 8px;
+  padding: 6px 8px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  z-index: 3;
+  color: white;
+}
+
+/* Content Section */
+.content {
+  padding: 12px;
+  height: 35%;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.3;
+  background: linear-gradient(45deg, #ffffff, #e0e0e0);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 8px;
+  height: 2.6em;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Meta Information */
+.metaInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+}
+
+.duration {
+  font-weight: 600;
+  color: #9c75ff;
+}
+
+.language {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* Genre Tags */
+.genreContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.genreTag {
+  font-size: 0.6rem;
+  height: 18px;
+  background: rgba(124, 77, 255, 0.1);
+  color: #9c75ff;
+  border: 1px solid rgba(124, 77, 255, 0.2);
+  backdrop-filter: blur(10px);
+  font-weight: 500;
+  padding: 0 6px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.moreGenreTag {
+  font-size: 0.6rem;
+  height: 18px;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+}
+
+/* Description */
+.description {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.7rem;
+  line-height: 1.4;
+  flex: 1;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+/* Action Button */
+.actions {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  right: 8px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.3s ease;
+  z-index: 3;
+}
+
+.movieCard:hover .actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.bookButton {
+  background: linear-gradient(45deg, #7c4dff 0%, #9c75ff 50%, #7c4dff 100%) !important;
+  background-size: 200% 100% !important;
+  color: white !important;
+  font-weight: bold !important;
+  font-size: 0.8rem !important;
+  padding: 10px 0 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 8px 25px rgba(124, 77, 255, 0.4) !important;
+  border: none !important;
+  transition: all 0.4s ease !important;
+  width: 100% !important;
+}
+
+.bookButton:hover {
+  background-position: 100% 0 !important;
+  box-shadow: 0 12px 35px rgba(124, 77, 255, 0.6) !important;
+  transform: translateY(-2px) !important;
+}
+
+.bookButtonDisabled {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.5) !important;
+  cursor: not-allowed !important;
+}
+
+.bookButtonDisabled:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Error State */
+.errorPoster {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: #666;
+}
+
+.errorIcon {
+  font-size: 2rem !important;
+  margin-bottom: 8px;
+  opacity: 0.5;
+}
+
+.errorText {
+  font-size: 0.7rem;
+  text-align: center;
+  opacity: 0.7;
+  padding: 0 12px;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+
+/* Mobile (default: 2 cards) */
+.moviesGrid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem;
+}
+
+/* Small Mobile (320px - 375px) */
+@media (max-width: 375px) {
+  .moviesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+  
+  .movieCard {
+    max-height: 180px;
+    border-radius: 10px;
+  }
+  
+  .content {
+    padding: 8px;
+  }
+  
+  .title {
+    font-size: 0.85rem;
+    margin-bottom: 6px;
+  }
+  
+  .metaInfo {
+    margin-bottom: 6px;
+  }
+  
+  .genreContainer {
+    margin-bottom: 6px;
+  }
+  
+  .posterContainer {
+    height: 60%;
+  }
+}
+
+/* Tablet (768px and up) */
+@media (min-width: 768px) {
+  .moviesGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+    padding: 1.25rem;
+    max-width: 800px;
+  }
+  
+  .movieCard {
+    height: 280px;
+  }
+  
+  .posterContainer {
+    height: 200px;
+  }
+  
+  .content {
+    padding: 1rem;
+    height: calc(100% - 250px);
+  }
+  
+  .title {
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+  }
+  
+  .metaInfo {
+    margin-bottom: 0.75rem;
+  }
+  
+  .genreContainer {
+    margin-bottom: 0.75rem;
+  }
+  
+  .description {
+    font-size: 0.8rem;
+    -webkit-line-clamp: 3;
+  }
+  
+  .topBadges {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+  }
+  
+  .ratingBadge {
+    font-size: 0.8rem;
+    padding: 8px 12px;
+  }
+  
+  .favoriteButton {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  
+  .actions {
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+  }
+  
+  .bookButton {
+    font-size: 0.9rem !important;
+    padding: 12px 0 !important;
+  }
+}
+
+/* Desktop (1024px and up) */
+@media (min-width: 1024px) {
+  .moviesGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    padding: 1.5rem;
+    max-width: 1200px;
+  }
+  
+  .movieCard {
+    min-height: 420px;
+  }
+  
+  .posterContainer {
+    height: 280px;
+  }
+  
+  .content {
+    height: calc(100% - 280px);
+    padding: 1.25rem;
+  }
+  
+  .title {
+    font-size: 1.2rem;
+  }
+}
+
+/* Large Desktop (1280px and up) */
+@media (min-width: 1280px) {
+  .moviesGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+    padding: 2rem;
+    max-width: 1400px;
+  }
+  
+  .movieCard {
+    min-height: 450px;
+  }
+  
+  .posterContainer {
+    height: 300px;
+  }
+  
+  .content {
+    height: calc(100% - 300px);
+  }
+}
+
+/* Extra Large Desktop (1536px and up) */
+@media (min-width: 1536px) {
+  .moviesGrid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2rem;
+    padding: 2.5rem;
+    max-width: 1600px;
+  }
+  
+  .movieCard {
+    min-height: 480px;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) {
+  .movieCard:hover {
+    transform: none;
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+  
+  .movieCard:active {
+    transform: scale(0.98);
+  }
+  
+  .bookButton:hover {
+    transform: none !important;
+  }
+  
+  .bookButton:active {
+    transform: scale(0.95) !important;
+  }
+  
+  .favoriteButton:hover {
+    transform: none !important;
+  }
+  
+  .favoriteButton:active {
+    transform: scale(0.9) !important;
+  }
+  
+  /* Show actions on touch devices without hover */
+  .actions {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  .movieCard:hover .posterImage {
+    transform: none;
+  }
+  
+  .movieCard:hover .gradientOverlay {
+    opacity: 0.6;
+  }
+  
+  .movieCard:hover .hoverOverlay {
+    opacity: 0;
+  }
+  
+  .movieCard:hover .glowEffect {
+    opacity: 0;
+  }
+}
+

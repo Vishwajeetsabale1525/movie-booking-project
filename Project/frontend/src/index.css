@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob {
+  animation: blob 8s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Global App Layout Adjustments */
+.App {
+  position: relative;
+  min-height: 100vh;
+}
+
+/* Ensure chatbot doesn't interfere with other elements */
+.chatbot-widget {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+/* Adjust for mobile */
+@media (max-width: 768px) {
+  .chatbot-widget {
+    bottom: 10px;
+    right: 10px;
+    left: 10px;
+  }
+  
+  .chatbot-container {
+    width: 100% !important;
+  }
+}
+
+/* Ensure ToastContainer doesn't conflict with chatbot */
+.ToastContainer {
+  z-index: 1001;
+}
+
+/* Navbar z-index adjustment if needed */
+.navbar {
+  z-index: 999;
+}

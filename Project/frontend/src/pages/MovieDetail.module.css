@@ -1,0 +1,556 @@
+.container {
+  background: #0a0a0a;
+  min-height: 100vh;
+  color: white;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+  margin-top: 10vh;
+  /* width: 100vw; */
+}
+
+.backgroundPoster {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 65vh;
+  opacity: 0.4;
+  background: 
+    linear-gradient(
+      to top,
+      rgba(10, 10, 10, 1) 0%,
+      rgba(10, 10, 10, 0.9) 15%,
+      rgba(10, 10, 10, 0.7) 30%,
+      rgba(10, 10, 10, 0.4) 50%,
+      rgba(10, 10, 10, 0) 70%
+    ),
+    linear-gradient(
+      to right,
+      rgba(10, 10, 10, 1) 0%,
+      rgba(10, 10, 10, 0.8) 20%,
+      rgba(10, 10, 10, 0.4) 40%,
+      rgba(10, 10, 10, 0) 60%
+    );
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  z-index: 1;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  padding: 3rem 5.6rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.movieHeader {
+  margin-bottom: 2rem;
+  padding-top: 2rem;
+  max-width: 50vw;
+}
+
+.movieTitle {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  color: rgb(255, 255, 255);
+  max-width: 35vw;
+  word-wrap: break-word;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+}
+
+.movieInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: #ffffff;
+  flex-wrap: wrap;
+  max-width: 50vw;
+}
+
+/* .movieInfo span:not(:first-child):not(:last-child) {
+  color: #666;
+} */
+
+.movieDetails {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  max-width: 50vw;
+}
+
+.runtime, .rating {
+  font-size: 1rem;
+  color: #cccccc;
+  font-weight: normal;
+}
+
+.movieDescription {
+  font-size: 1.2rem;
+  color: #cccccc;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  max-width: 35vw;
+  word-wrap: break-word;
+}
+
+.trailerSection {
+  display: flex;
+  column-gap: 1vw;
+  margin-bottom: 2rem;
+  max-width: 50vw;
+}
+
+.trailerButton {
+  background: #00a8ff;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.trailerButton:hover {
+  background: #0097e6;
+}
+
+.navigation {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid #333;
+  max-width: 50vw;
+}
+
+.navTabs {
+  display: flex;
+  gap: 2rem;
+}
+
+.navTab {
+  padding: 1rem 0;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 1.1rem;
+  border-bottom: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.navTab.active {
+  color: white;
+  border-bottom: 2px solid #00a8ff;
+}
+
+.navTab:hover {
+  color: white;
+}
+
+.contentArea {
+  margin-bottom: 3rem;
+  max-width: 50vw;
+}
+
+.tabContent {
+  max-width: 50vw;
+}
+
+.tabContent h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: white;
+  font-weight: 600;
+  max-width: 50vw;
+}
+
+.fullDescription {
+  color: #cccccc;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  max-width: 50vw;
+  word-wrap: break-word;
+}
+
+.movieDetailsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+  max-width: 50vw;
+}
+
+.detailItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  max-width: 50vw;
+}
+
+.detailLabel {
+  font-weight: bold;
+  color: #00a8ff;
+}
+
+.detailValue {
+  color: #cccccc;
+}
+
+.castSection {
+  max-width: 50vw;
+}
+
+.crewSection {
+  max-width: 50vw;
+}
+
+.castSection h3,
+.crewSection h3 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  color: #00a8ff;
+  font-weight: 600;
+  max-width: 50vw;
+}
+
+.castGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  max-width: 50vw;
+}
+
+.castMember {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  max-width: 50vw;
+}
+
+.castMember:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.castImage {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: center/cover no-repeat;
+  flex-shrink: 0;
+}
+
+.castInfo {
+  flex: 1;
+  max-width: calc(50vw - 80px); /* Account for image width and gap */
+}
+
+.castName {
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+  color: white;
+  word-wrap: break-word;
+}
+
+.castCharacter {
+  color: #cccccc;
+  font-size: 0.9rem;
+  word-wrap: break-word;
+}
+
+.crewList {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-width: 50vw;
+}
+
+.crewMember {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  max-width: 50vw;
+}
+
+.crewMember:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.crewName {
+  font-weight: bold;
+  color: white;
+  max-width: 30vw;
+  word-wrap: break-word;
+}
+
+.crewRole {
+  color: #cccccc;
+  font-size: 0.9rem;
+  max-width: 15vw;
+  word-wrap: break-word;
+  text-align: right;
+}
+
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 50vw;
+}
+
+.reviewItem {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #00a8ff;
+  max-width: 50vw;
+}
+
+.reviewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  max-width: 50vw;
+}
+
+.reviewUser {
+  font-weight: bold;
+  color: white;
+  font-size: 1.1rem;
+  max-width: 30vw;
+  word-wrap: break-word;
+}
+
+.reviewRating {
+  color: #ffd700;
+  font-size: 1.1rem;
+}
+
+.reviewComment {
+  color: #cccccc;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  max-width: 50vw;
+  word-wrap: break-word;
+}
+
+.reviewDate {
+  color: #666;
+  font-size: 0.9rem;
+  max-width: 50vw;
+}
+
+.noReviews {
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+  max-width: 50vw;
+}
+
+/* Add these styles to your moviedetail.module.css */
+
+.trailerSection {
+  display: flex;
+  gap: 16px;
+  margin: 24px 0;
+  flex-wrap: wrap;
+}
+
+.trailerButton {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.trailerButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.bookButton {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  color: white;
+  padding: 12px 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.bookButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 1rem;
+    width: 100vw;
+  }
+  
+  .movieTitle {
+    font-size: 2.5rem;
+    max-width: 90vw;
+  }
+  
+  .movieInfo {
+    font-size: 1rem;
+    flex-wrap: wrap;
+    max-width: 90vw;
+  }
+  
+  .navTabs {
+    gap: 1rem;
+  }
+  
+  .navTab {
+    font-size: 1rem;
+  }
+  
+  .castGrid {
+    grid-template-columns: 1fr;
+    max-width: 90vw;
+  }
+  
+  .crewMember,
+  .detailItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    max-width: 90vw;
+  }
+  
+  .reviewHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    max-width: 90vw;
+  }
+
+  /* Add to moviedetail.module.css */
+.loading, .error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  font-size: 1.2rem;
+}
+
+.error {
+  color: #ff6b6b;
+}
+  
+  
+  /* Mobile specific max-width adjustments */
+  .movieHeader,
+  .movieDescription,
+  .trailerSection,
+  .navigation,
+  .contentArea,
+  .tabContent,
+  .tabContent h2,
+  .fullDescription,
+  .movieDetailsGrid,
+  .detailItem,
+  .castSection,
+  .crewSection,
+  .castSection h3,
+  .crewSection h3,
+  .castMember,
+  .castInfo,
+  .crewList,
+  .crewName,
+  .crewRole,
+  .reviewsList,
+  .reviewItem,
+  .reviewUser,
+  .reviewComment,
+  .reviewDate,
+  .noReviews {
+    max-width: 90vw;
+  }
+}
+
+/* Remove these duplicate review styles */
+.reviewsList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 50vw;
+}
+
+.reviewItem {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 8px;
+  border-left: 4px solid #00a8ff;
+  max-width: 50vw;
+}
+
+.reviewHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  max-width: 50vw;
+}
+
+.reviewUser {
+  font-weight: bold;
+  color: white;
+  font-size: 1.1rem;
+  max-width: 30vw;
+  word-wrap: break-word;
+}
+
+.reviewRating {
+  color: #ffd700;
+  font-size: 1.1rem;
+}
+
+.reviewComment {
+  color: #cccccc;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  max-width: 50vw;
+  word-wrap: break-word;
+}
+
+.reviewDate {
+  color: #666;
+  font-size: 0.9rem;
+  max-width: 50vw;
+}
+
+.noReviews {
+  color: #666;
+  font-style: italic;
+  text-align: center;
+  padding: 2rem;
+  max-width: 50vw;
+}
